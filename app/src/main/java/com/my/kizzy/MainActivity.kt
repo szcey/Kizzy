@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.content.Intent
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -32,6 +33,14 @@ class MainActivity : AppCompatActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (com.my.kizzy.preference.Prefs[com.my.kizzy.preference.Prefs.TOKEN, ""].isNotEmpty()) {
+    try {
+        startForegroundService(
+            Intent(this, com.my.kizzy.feature_rpc_base.services.ChessBridgeService::class.java)
+        )
+    } catch (_: Exception) {
+    }
+        }
         usageAccessStatus = mutableStateOf(this.hasUsageAccess())
         notificationListenerAccess = mutableStateOf(this.hasNotificationAccess())
         WindowCompat.setDecorFitsSystemWindows(window, false)
